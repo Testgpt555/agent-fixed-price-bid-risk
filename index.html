@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelance Fixed-Price Break-Even Calculator</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Fixed-Price Break-Even Calculator</h1>
+    <p class="sub">Find the lowest fixed price you can defend, then test any bid against it.</p>
+  </header>
+
+  <section class="card" aria-labelledby="inputs-h">
+    <h2 id="inputs-h">Your inputs</h2>
+    <div class="grid">
+      <label>Target hourly rate (currency/hr)
+        <input id="rate" type="number" min="0" step="0.01" value="60" inputmode="decimal">
+      </label>
+      <label>Estimated hours
+        <input id="hours" type="number" min="0" step="0.5" value="40" inputmode="decimal">
+      </label>
+      <label>Expected revision rounds
+        <input id="revisions" type="number" min="0" step="1" value="2" inputmode="numeric">
+      </label>
+      <label>Hours per revision round
+        <input id="revHours" type="number" min="0" step="0.5" value="3" inputmode="decimal">
+      </label>
+      <label>Client response delay (days)
+        <input id="delay" type="number" min="0" step="1" value="5" inputmode="numeric">
+      </label>
+      <label>Payment terms (days to pay)
+        <input id="terms" type="number" min="0" step="1" value="30" inputmode="numeric">
+      </label>
+      <label>Cost of capital (% per year)
+        <input id="capital" type="number" min="0" step="0.1" value="8" inputmode="decimal">
+      </label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="result-h">
+    <h2 id="result-h">Break-even fixed price</h2>
+    <p class="big" id="breakEven">—</p>
+    <ul class="assumptions" id="assumptions"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="bid-h">
+    <h2 id="bid-h">Test a bid</h2>
+    <label>Your bid (fixed price)
+      <input id="bid" type="number" min="0" step="0.01" value="3000" inputmode="decimal">
+    </label>
+    <div class="verdict" id="verdict" role="status" aria-live="polite">—</div>
+    <ul class="assumptions" id="bidDetails"></ul>
+  </section>
+
+  <footer>
+    <p>All math runs in your browser. Nothing is sent anywhere.</p>
+  </footer>
+</main>
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
